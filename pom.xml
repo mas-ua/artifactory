@@ -13,7 +13,7 @@
     <repository>
         <id>github</id>
         <name>GitHub Packages</name>
-        <url>https://github.com/mas-ua/artifactory</url>
+        <url>https://maven.pkg.github.com/mas-ua/artifactory</url>
     </repository>
   </distributionManagement>
 
