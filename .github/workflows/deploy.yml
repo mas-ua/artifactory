@@ -1,0 +1,44 @@
+name: Deploy to GitHub Packages
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Create settings.xml
+        run: |
+          cat <<EOF > settings.xml
+          <settings xmlns="http://apache.org"
+                    xmlns:xsi="http://w3.org"
+                    xsi:schemaLocation="http://apache.org
+                                        https://apache.org">
+            <servers>
+              <server>
+                <id>github</id>
+                <username>${{ github.actor }}</username>
+                <password>${{ secrets.GITHUB_TOKEN }}</password>
+              </server>
+            </servers>
+          </settings>
+          EOF
+
+      - name: Deploy with Maven
+        run: mvn deploy -s settings.xml
